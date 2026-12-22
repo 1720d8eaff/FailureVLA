@@ -63,6 +63,21 @@ buffer.replace(1, 10.0, 10.1, [0.0, 0.0], [0.01, 0.0], [[0.1, 0.2]])
 action = buffer.pop()
 ```
 
+## Real-Time Chunking（2026-12-22 新增）
+
+`failurevla/rtc.py` 按 [Real-Time Execution of Action Chunking Flow Policies](https://arxiv.org/abs/2506.07339) 实现 Flow Matching 策略的实时动作分块：
+
+- `sample_chunk`：采样时用引导修补（guided inpainting）让新动作块延续旧动作块尚未执行的部分；推理期间必然执行的前缀权重为 1，其后按软掩码衰减到 0。
+- `RTCController`：后台推理、按实测延迟估计下一次延迟，并在动作块切换时保持时间对齐。
+- `request_replan` 与 `soft_scale_from_failure`：本仓库的扩展，检测到失败或目标变化时降低软引导权重并提前重规划，已承诺执行的前缀不变。
+- `from_noise_time_velocity`：转换 LeRobot / SmolVLA 相反的时间方向。
+
+```bash
+python -m unittest discover -s tests -p "test_rtc.py"
+```
+
+范围说明：测试使用解析速度场和可控延迟，核对公式、跨块连续性与时序；没有加载 SmolVLA 权重，也没有真机评测。上文「整机结果」对比的是同步、朴素异步与状态对齐异步，不是用本模块测得的。
+
 ## 策略、恢复与评测接口
 
 ### 本地可复现链路
