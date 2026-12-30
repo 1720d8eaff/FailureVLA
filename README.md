@@ -2,7 +2,7 @@
 
 面向机器人操作的数据处理与动作执行研究。
 
-配套工程：[unitree-g1d-grasp](https://github.com/1720d8eaff/unitree-g1d-grasp) 提供 AnyGrasp、MoveIt 和机器人执行链路；
+配套工程：[g1d-conveyor-sorting](https://github.com/1720d8eaff/g1d-conveyor-sorting) 提供抓取规划和机器人执行链路。
 
 ## 数据
 
